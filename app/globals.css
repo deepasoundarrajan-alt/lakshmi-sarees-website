@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md §2–§3 */
+@theme inline {
+  --color-primary: #810c1b;
+  --color-primary-dark: #5a0713;
+  --color-accent: #bb7625;
+  --color-surface: #fff9f2;
+  --color-text: #292526;
+  --color-muted: #625b5b;
+  --color-border: #d8d3d0;
+  --color-background: #ffffff;
+  --font-sans: var(--font-lato);
+  --font-heading: var(--font-cormorant);
+}
+
+@layer base {
+  body { @apply bg-background font-sans text-base leading-relaxed text-text md:text-lg; }
+  h1, h2, h3 { @apply font-heading font-semibold leading-tight text-primary-dark; }
+  h1 { @apply text-[2rem] md:text-5xl; }
+  h2 { @apply text-[1.625rem] md:text-4xl; }
+  h3 { @apply text-xl md:text-[1.375rem]; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6 lg:px-8; }
+  .section { @apply py-14 md:py-20; }
+  .btn-primary, .btn-secondary { @apply inline-flex min-h-12 items-center justify-center rounded-[5px] border border-primary px-6 text-base font-bold; }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-dark; }
+  .btn-secondary { @apply bg-background text-primary hover:bg-surface; }
+  .zari { @apply h-4 border-y-[3px] border-accent bg-primary-dark; background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--color-accent) 6px 8px, transparent 8px 14px); }
+}
