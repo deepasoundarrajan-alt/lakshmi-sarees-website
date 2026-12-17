@@ -6,11 +6,13 @@ export const metadata = buildMetadata(pages.pattuSarees);
 
 // TODO(PROJECT): no approved Pattu Sarees content yet. H1 is a draft;
 // body copy is reused from content/Pages/home-page.md.
+
 const styles = [
-  { src: "/images/bright-sarees-fanned-out.jpg", alt: "Folded sarees in bright colours with woven borders, arranged in a fan" },
-  { src: "/images/folded-sarees-small-motifs.jpg", alt: "Folded sarees with small woven motifs in assorted colours" },
-  { src: "/images/sarees-laid-in-diagonal-row.jpg", alt: "Folded sarees in jewel colours laid in a diagonal row" },
+  { src: "/images/dotted-print-sarees-row.jpg", alt: "Sarees with dotted prints arranged in a row" },
+  { src: "/images/folded-sarees-contrast-borders.jpg", alt: "Folded sarees featuring contrasting woven borders" },
+  { src: "/images/stacked-striped-sarees.jpg", alt: "Stacked sarees with traditional striped patterns" },
 ];
+
 
 export default function PattuSarees() {
   return (
