@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 /** Business facts come from PROJECT.md only. */
 export const site = {
   name: "Lakshmi Sarees",
-  origin: "https://www.lakshmisarees.com",
+  origin: "https://lakshmi-sarees-website.vercel.app",
   locale: "en_IN",
   tagline: "Tradition Meets Elegance",
   phone: "+91-8095274571",
@@ -15,9 +15,9 @@ export const site = {
 export const pages = {
   home: {
     path: "/",
-    title: "Online Saree Shopping | Traditional & Designer Sarees – Lakshmi Sarees",
+    title: "Shop Sarees Online | Lakshmi Sarees – All Styles",
     description:
-      "Enjoy online saree shopping at Lakshmi Sarees. Explore traditional, silk, cotton, georgette and designer sarees for women, with quality and factory-price value.",
+      "Shop sarees online at Lakshmi Sarees. Explore cotton, pattu, georgette and designer sarees for everyday elegance, weddings and special occasions.",
   },
   about: {
     path: "/about",
@@ -28,27 +28,27 @@ export const pages = {
   // Draft wording: no approved Pattu Sarees content file yet
   pattuSarees: {
     path: "/pattu-sarees",
-    title: "Pattu Sarees | Silk and Soft Silk Styles – Lakshmi Sarees",
+    title: "Pattu Sarees Online | Silk Saree Styles – Lakshmi Sarees",
     description:
-      "Explore pattu, silk and soft silk saree styles at Lakshmi Sarees for celebrations and special moments. Wholesale, reseller and boutique enquiries welcome.",
+      "Discover pattu sarees at Lakshmi Sarees. Explore traditional silk sarees for weddings, festivals and special occasions, with wholesale enquiries welcome.",
   },
   cottonSarees: {
     path: "/cotton-sarees",
-    title: "Cotton Sarees Online | Shop Traditional Cotton Sarees",
+    title: "Cotton Sarees Online | Everyday Styles – Lakshmi Sarees",
     description:
-      "Shop cotton sarees online at Lakshmi Sarees. Explore traditional, printed, soft and daily-wear cotton saree styles, with product details to help you choose.",
+      "Explore cotton sarees online at Lakshmi Sarees. Discover traditional, printed and everyday cotton sarees in beautiful colours and comfortable styles.",
   },
   designerSarees: {
     path: "/designer-sarees",
-    title: "Designer Sarees Online | Party Wear & Wedding Sarees",
+    title: "Designer Sarees Online | Wedding Styles – Lakshmi Sarees",
     description:
-      "Explore designer sarees online at Lakshmi Sarees. Find fancy, party-wear, embroidered and wedding styles for women, with details for every design.",
+      "Explore designer sarees at Lakshmi Sarees. Discover elegant party-wear, embroidered and wedding saree styles for celebrations and special occasions.",
   },
   georgetteSarees: {
     path: "/georgette-sarees",
-    title: "Georgette Sarees Online | Designer & Party Wear Sarees",
+    title: "Georgette Sarees Online | Party Wear – Lakshmi Sarees",
     description:
-      "Discover georgette sarees at Lakshmi Sarees. Explore printed, plain, embroidered and party-wear styles, with product details to help you find your look.",
+      "Shop georgette sarees at Lakshmi Sarees. Explore lightweight, printed and embroidered styles for parties, celebrations and special occasions.",
   },
   contact: {
     path: "/contact",
@@ -58,12 +58,38 @@ export const pages = {
   },
 };
 
+
 export function buildMetadata({ path, title, description }: (typeof pages)["home"]): Metadata {
+  const image = `${site.origin}/images/about1.png`;
+
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, title, description, siteName: site.name, locale: site.locale },
-    twitter: { card: "summary_large_image" },
+
+    openGraph: {
+      type: "website",
+      url: `${site.origin}${path}`,
+      title,
+      description,
+      siteName: site.name,
+      locale: site.locale,
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: "Lakshmi Sarees – Traditional and Designer Sarees",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
+

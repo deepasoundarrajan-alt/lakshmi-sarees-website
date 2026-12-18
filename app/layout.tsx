@@ -4,6 +4,11 @@ import { Cormorant_Garamond, Lato, Pacifico } from "next/font/google";
 import Link from "next/link";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { site } from "@/lib/site";
+import { CartProvider } from "@/components/cart/CartProvider";
+import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
+import { WishlistIcon } from "@/components/wishlist/WishlistIcon";
+import { CartIcon } from "@/components/cart/CartIcon";
+import { SearchIcon } from "@/components/ui/SearchIcon";
 import "./globals.css";
 
 const heading = Cormorant_Garamond({
@@ -27,15 +32,88 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["OnlineStore", "Store"],
+  "@id": `${site.origin}/#organization`,
+  name: site.name,
+  founder: {
+  "@type": "Person",
+  name: "Mr. G. Soundarrajan",
+},
+foundingDate: "2014",
+  url: site.origin,
+  hasMap: "https://maps.app.goo.gl/wDB3wm4fz3qFTrS67",
+  logo: `${site.origin}/images/lakshmi-sarees-logo.jpg`,
+  image: `${site.origin}/images/lakshmi-sarees-logo.jpg`,
+  description:
+    "Lakshmi Sarees is an online and physical saree store offering traditional, silk, cotton, georgette and designer sarees for women.",
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "15-1/68, New Road, Near Canara Bank",
+    addressLocality: "Elampillai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "637502",
+    addressCountry: "IN",
+  },
+  geo: {
+  "@type": "GeoCoordinates",
+  latitude: 11.60801753872674,
+  longitude: 78.00762932421407,
+},
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    opens: "09:00",
+    closes: "20:00",
+  },
+};
+
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.origin}/#website`,
+  name: site.name,
+  url: site.origin,
+  publisher: {
+    "@id": `${site.origin}/#organization`,
+  },
+  inLanguage: "en-IN",
+};
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${heading.variable} ${body.variable} antialiased`}>
-      <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:block focus:p-3">
-          Skip to main content
-        </a>
+      <body className="font-serif italic">
+        <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+  }}
+/>
 
-        <header className="wrap flex flex-wrap items-center justify-between gap-2">
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+  }}
+/>
+  <CartProvider>
+    <WishlistProvider>
+      <a href="#main" className="sr-only focus:not-sr-only focus:block focus:p-3">
+        Skip to main content
+      </a>
+<header className="wrap flex flex-wrap items-center justify-between gap-2">
           <div className="inline-block rounded-lg bg-[#fff8ef] p-3">
   <Link href="/">
     <SiteImage
@@ -76,18 +154,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </div>
 
-            <Link href="/#why" className="py-3 text-sm font-bold hover:text-primary">
-              Why us
-            </Link>
-
+            <Link href="/blog" className="py-3 text-sm font-bold hover:text-primary">
+  Blog
+</Link>
             <Link href="/#faq" className="py-3 text-sm font-bold hover:text-primary">
               FAQ
             </Link>
 
-            <Link href="/contact" className="py-3 text-sm font-bold hover:text-primary">
+                        <Link href="/contact" className="py-3 text-sm font-bold hover:text-primary">
               Contact Us
             </Link>
           </nav>
+
+          {/* Header Icons */}
+<div className="flex items-center gap-2">
+  <SearchIcon />
+  <WishlistIcon />
+  <CartIcon />
+</div>
         </header>
 
         {children}
@@ -106,9 +190,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   className="h-auto w-44 rounded-lg bg-[#fff8ef] p-2"/>
                 </Link>
 
-                <p className={`${decorative.className} mt-4 text-sm text-[#e8c58e]`}>
-                  Elegance • Tradition • Heritage
-                </p>
+                <p className="mt-4 font-serif text-sm italic text-[#e8c58e]">
+  Elegance • Tradition • Heritage
+</p>
 
                 {/* Social Media */}
                 <div className="mt-5 flex items-center gap-3">
@@ -162,19 +246,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* Contact */}
               <div>
                 <h3 className="mb-4 font-bold tracking-wider text-[#e8c58e]">CONTACT US</h3>
-                <address className="space-y-3 text-sm not-italic text-[#f5e8d5]">
+                <address className="space-y-3 text-sm text-[#f5e8d5]">
                   <p>
                     <span className="font-bold text-[#e8c58e]">Phone:</span><br />
                     <a href={site.phoneHref} className="hover:text-[#e8c58e]">{site.phone}</a>
                   </p>
                   <p>
                     <span className="font-bold text-[#e8c58e]">Email:</span><br />
-                    <a href={`mailto:${site.email}`} className="break-all hover:text-[#e8c58e]">{site.email}</a>
+                    <a href={`mailto:${site.email}`} className="whitespace-nowrap hover:text-[#e8c58e]">{site.email}</a>
                   </p>
                   <p>
                     <span className="font-bold text-[#e8c58e]">Address:</span><br />
-                    15-1/68, New Road, Near Canara Bank,<br />
-                    Elampillai, Salem - 637502
+15-1/68, New Road,<br />
+Near Canara Bank,<br />
+Elampillai, Salem - 637502
                   </p>
                 </address>
               </div>
@@ -204,8 +289,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
             </div>
           </div>
-        </footer>
-      </body>
+                        </footer>
+      </WishlistProvider>
+    </CartProvider>
+  </body>
     </html>
   );
 }

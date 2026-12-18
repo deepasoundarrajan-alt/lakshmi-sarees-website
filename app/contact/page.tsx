@@ -1,15 +1,46 @@
-
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buildMetadata, pages, site } from "@/lib/site";
 import EnquiryForm from "@/components/EnquiryForm";
 
 export const metadata = buildMetadata(pages.contact);
-
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${site.origin}/contact/#contactpage`,
+  name: "Contact Lakshmi Sarees",
+  description:
+    "Contact Lakshmi Sarees in Elampillai, Salem for saree enquiries, wholesale orders and customer support.",
+  url: `${site.origin}/contact`,
+  isPartOf: {
+    "@id": `${site.origin}/#website`,
+  },
+  about: {
+    "@id": `${site.origin}/#organization`,
+  },
+  mainEntity: {
+    "@id": `${site.origin}/#organization`,
+  },
+  inLanguage: "en-IN",
+};
 // Copy is from content/Pages/contact-us.md
 const whatsapp = "https://wa.me/918925762243";
 
 export default function Contact() {
   return (
-    <main id="main">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactPageSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <main id="main">
+        <Breadcrumbs
+  items={[
+    { name: "Contact Us", href: "/contact" },
+  ]}
+/>
       <section className="section bg-surface">
         <div className="wrap max-w-3xl text-center">
           <h1>Contact Lakshmi Sarees – We’re Happy to Help!</h1>
@@ -106,9 +137,8 @@ export default function Contact() {
               aim to make every visit worthwhile.
             </p>
             <p className="mt-4">
-              <strong>Business Hours:</strong> 24 hours a day, 7 days a week,
-              365 days a year.
-            </p>
+  <strong>Business Hours:</strong> Monday to Sunday, 9:00 AM – 8:00 PM.
+</p>
             <p className="mt-4">We look forward to welcoming you!</p>
           </div>
 
@@ -162,6 +192,7 @@ export default function Contact() {
           </p>
         </div>
       </section>
-    </main>
+          </main>
+    </>
   );
 }
