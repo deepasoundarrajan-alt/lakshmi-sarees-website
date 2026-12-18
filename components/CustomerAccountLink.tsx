@@ -35,19 +35,18 @@ export default function CustomerAccountLink() {
   }, []);
 
   async function handleLogout() {
-    const supabase = createClient();
-    const { error } = await supabase.auth.signOut();
+  const supabase = createClient();
+  const { error } = await supabase.auth.signOut();
 
-    if (error) {
-      alert("Unable to log out. Please try again.");
-      return;
-    }
-
-    setIsOpen(false);
-    router.replace("/login");
-    router.refresh();
+  if (error) {
+    alert("Unable to log out. Please try again.");
+    return;
   }
 
+  setIsOpen(false);
+  router.replace("/login");
+  router.refresh();
+}
   if (isLoggedIn === null) {
     return (
       <span className="p-2 text-sm font-semibold text-[#4b0713]">

@@ -1,12 +1,13 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
 
 export default function CustomerLoginPage() {
+    
   const router = useRouter();
 
   const [isRegister, setIsRegister] = useState(false);
@@ -16,7 +17,10 @@ export default function CustomerLoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-
+useEffect(() => {
+  setEmail("");
+  setPassword("");
+}, []);
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -39,7 +43,8 @@ export default function CustomerLoginPage() {
         });
 
         if (error) throw error;
-
+setEmail("");
+setPassword("");
         if (data.session) {
           router.replace("/account");
           router.refresh();
@@ -130,26 +135,16 @@ export default function CustomerLoginPage() {
               />
             </div>
 
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-[#4b0713]">
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                minLength={6}
-                autoComplete={isRegister ? "new-password" : "current-password"}
-                placeholder="Enter your password"
-                className="w-full rounded-md border border-[#ddcbb8] p-3 outline-none focus:border-[#810c1b]"
-              />
-              {isRegister && (
-                <p className="mt-2 text-xs text-[#716565]">
-                  Use at least 6 characters.
-                </p>
-              )}
-            </div>
+            <input
+  type="password"
+  value={password}
+  onChange={(event) => setPassword(event.target.value)}
+  required
+  minLength={6}
+  autoComplete="new-password"
+  placeholder="Enter your password"
+  className="w-full rounded-md border border-[#ddcbb8] p-3 outline-none focus:border-[#810c1b]"
+/>
 
             {error && (
               <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
