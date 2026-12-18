@@ -1,16 +1,39 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/components/cart/CartProvider";
-
+import { createClient } from "@/lib/supabase/browser";
 export default function CheckoutPage() {
   const { items, clearCart } = useCart();
   const router = useRouter();
+const [checkingAuth, setCheckingAuth] = useState(true);
 
+
+useEffect(() => {
+  async function checkCustomerLogin() {
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      router.replace("/login?next=/checkout");
+      return;
+    }
+
+    setForm((previousForm) => ({
+      ...previousForm,
+      customer_name: user.user_metadata?.full_name || "",
+      customer_email: user.email || "",
+    }));
+
+    setCheckingAuth(false);
+  }
+
+  checkCustomerLogin();
+}, [router]);
   const [form, setForm] = useState({
     customer_name: "",
     customer_email: "",
@@ -41,7 +64,15 @@ export default function CheckoutPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-
+if (checkingAuth) {
+  return (
+    <main className="min-h-screen bg-[#fffaf4] flex items-center justify-center">
+      <p className="text-[#810c1b] font-semibold">
+        Checking your account...
+      </p>
+    </main>
+  );
+}
     if (items.length === 0) {
       setError("Your cart is empty. Please add a saree before checkout.");
       return;

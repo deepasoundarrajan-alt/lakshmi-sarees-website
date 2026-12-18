@@ -9,6 +9,7 @@ import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { WishlistIcon } from "@/components/wishlist/WishlistIcon";
 import { CartIcon } from "@/components/cart/CartIcon";
 import { SearchIcon } from "@/components/ui/SearchIcon";
+import CustomerAccountLink from "@/components/CustomerAccountLink";
 import "./globals.css";
 
 const heading = Cormorant_Garamond({
@@ -171,6 +172,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   <SearchIcon />
   <WishlistIcon />
   <CartIcon />
+  <CustomerAccountLink />
 </div>
         </header>
 
