@@ -108,7 +108,7 @@ export default function About() {
 
     <div className="w-full">
       <img
-        src="/images/About-mid.PNG"
+        src="/images/About-mid.png"
         alt="Beautiful sarees showcasing Lakshmi Sarees quality"
         className="block w-full h-auto object-contain"
       />
@@ -171,7 +171,7 @@ export default function About() {
 
     <div className="w-full">
       <img
-        src="/images/About.PNG"
+        src="/images/About.png"
         alt="Lakshmi Sarees shop interior"
         className="block w-full h-auto object-contain"
       />
